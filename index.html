@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Raid Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Party Action RPG Prototype</p>
+          <h1>쿠키런 모험의탑 느낌의 3인 파티 기본 틀</h1>
+          <p class="hero-copy">
+            3명의 캐릭터를 뽑고, 슬롯에 배치하고, 직접 움직이며 스테이지를
+            클리어하는 프로토타입입니다. 5단계마다 보스 스테이지가 나오고,
+            15단계까지 기본 흐름을 테스트할 수 있게 구성했습니다.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-pill">
+            <span>조작</span>
+            <strong>WASD / 방향키 / 화면 버튼</strong>
+          </div>
+          <div class="meta-pill">
+            <span>공격</span>
+            <strong>Space / 공격 버튼</strong>
+          </div>
+          <div class="meta-pill">
+            <span>협공 스킬</span>
+            <strong>Q / 스킬 버튼</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="board-panel">
+          <div class="board-top">
+            <div>
+              <p class="section-label">Battlefield</p>
+              <h2 id="stageTitle">스테이지 1 준비</h2>
+              <p id="stageDescription" class="muted"></p>
+            </div>
+            <div class="board-actions">
+              <button id="startStageBtn" class="primary-button">현재 스테이지 시작</button>
+              <button id="nextStageBtn" class="ghost-button">다음 스테이지</button>
+              <button id="resetRunBtn" class="ghost-button">처음부터</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="battlefield" width="960" height="540"></canvas>
+            <div class="canvas-overlay">
+              <div class="overlay-pill" id="resourceBadge">크리스탈 0</div>
+              <div class="overlay-pill" id="cooldownBadge">공격 준비 완료</div>
+            </div>
+          </div>
+
+          <div class="touch-controls">
+            <div class="pad">
+              <button class="pad-button up" data-hold="up">▲</button>
+              <button class="pad-button left" data-hold="left">◀</button>
+              <button class="pad-button right" data-hold="right">▶</button>
+              <button class="pad-button down" data-hold="down">▼</button>
+            </div>
+            <div class="action-buttons">
+              <button id="attackBtn" class="primary-button large-button">공격</button>
+              <button id="skillBtn" class="accent-button large-button">협공 스킬</button>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">Stage Route</p>
+                <h3>맵 진행</h3>
+              </div>
+              <p class="muted">5, 10, 15 스테이지는 보스전입니다.</p>
+            </div>
+            <div id="stageTrack" class="stage-track"></div>
+          </section>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">Party Setup</p>
+                <h3>3인 파티 편성</h3>
+              </div>
+              <p class="muted">
+                슬롯을 눌러 편집 대상으로 선택한 뒤, 아래 보유 캐릭터를 눌러
+                교체하세요.
+              </p>
+            </div>
+            <div id="partySlots" class="party-slots"></div>
+            <div class="party-summary" id="partySummary"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">Roster</p>
+                <h3>보유 캐릭터</h3>
+              </div>
+              <p class="muted">
+                전투 중에는 교체가 잠기며, 숫자키 1/2/3으로 리더를 바꿀 수
+                있습니다.
+              </p>
+            </div>
+            <div id="rosterGrid" class="roster-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">Gacha</p>
+                <h3>확률형 뽑기</h3>
+              </div>
+              <p class="muted">
+                Common 60% / Rare 27% / Epic 10% / Legendary 3%
+              </p>
+            </div>
+            <div class="gacha-actions">
+              <button id="summonOneBtn" class="ghost-button">1회 뽑기 (300)</button>
+              <button id="summonTenBtn" class="primary-button">10회 뽑기 (2700)</button>
+            </div>
+            <p id="lastPullResult" class="result-box"></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">Combat Log</p>
+                <h3>전투 로그</h3>
+              </div>
+            </div>
+            <div id="logList" class="log-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
