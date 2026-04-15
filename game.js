@@ -1,11 +1,11 @@
 const CHARACTER_POOL = [
   {
-    id: "brave",
-    name: "브레이브 쿠키",
+    id: "DOG",
+    name: "안욱현",
     rarity: "Common",
-    role: "전사",
-    color: "#ff8a5b",
-    hp: 148,
+    role: "수인",
+    color: "#b05430",
+    hp: 200,
     attack: 36,
     range: 86,
     speed: 1.02,
